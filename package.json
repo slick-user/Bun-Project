@@ -1,0 +1,5 @@
+{ "dependencies": { "compression": "^1.8.1", "cors": "^2.8.6", "express": "^5.2.1", "express-rate-limit": "^8.2.1", "helmet": "^8.1.0", "http": "^0.0.1-security", "http-proxy": "^1.18.1", "mime-types": "^3.0.2", "morgan": "^1.10.1" }, "name": "express", "module": "index.ts", "type": "module", "devDependencies": {
+  "@types/bun": "latest"
+}, "peerDependencies": {
+  "typescript": "^5.0.0"
+} }
