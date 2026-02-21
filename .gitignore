@@ -173,3 +173,9 @@ dist
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# Nginx binary distribution
+nginx-1.28.1/
+
+# SQLite databases
+*.db

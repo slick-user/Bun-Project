@@ -1,21 +1,29 @@
-// Was my own version of a Reverse Shell to forward to the backend express application 
+import express from 'express'
+import compression from 'compression'
+import path from 'path'
 
-const http = require('http')
-const httpProxy = require('http-proxy')     // Reverse Proxy
+import middleware from './middlewares/middleware'
 
-const proxy = httpProxy.createProxyServer()
+import router from './routes/routes'
+import userRoutes from './routes/user.routes'
 
-const server = http.createServer((req, res) => {
-  proxy.web(req, res, { target: 'http://localhost:2005' })
-})
+const app = express()
 
-proxy.on('error', (err, req, res) => {
-  console.error('Proxy Error:', err)
-  res.writeHead(500, { 'Content-Type': 'text/plain' })
-  res.end('Proxy error occurred')
-})
+app.use(compression())  // Considered a best pracice to use compression to decrease size of response body
+app.use(express.json()) // used for req.body to return JSON
 
-server.listen(8080, () => {
-  console.log(`Reverse Proxy Listening on port 80`)
-})
+// Allows for fetching Static Files from public directory
+app.use('/static',
+        middleware,
+        express.static(path.join(__dirname, 'public'))
+)
+
+app.use('/', router)
+app.use('/hello', router)
+
+app.use('/api', userRoutes)  // api endpoint will then be used to access userRoutes
+
+export default app
+
+// Can we use this application to be dynamic enough to work like a real time chat application? Have it work like a form that displays the information, but then we would need to ensure that people can't spam and stuff
 
